@@ -32,7 +32,7 @@ from bordereye.ml.bev.outputs import (
     write_segmentation_mask_ers,
 )
 from bordereye.ml.bev.predict import BevPredictor
-from bordereye.paths import data_file
+from bordereye.paths import data_file, resolve_checkpoint_path
 from bordereye.raster_ops import fill_nodata_nn
 from bordereye.terrain import height_above_ground
 
@@ -295,6 +295,8 @@ def _bn_adapt(
 def main(argv=None):
     args = parse_args(argv)
     weights = _resolve(args.weights)
+    if not weights.is_file():
+        weights = resolve_checkpoint_path(args.weights)
     out_dir = _resolve(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     prefix = args.output_prefix.strip()

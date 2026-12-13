@@ -6,7 +6,7 @@ workflow you use.
 | Extra | Direct dependencies | Use |
 |---|---|---|
 | `bev-core` | `torch` | BEV model construction, checkpoint loading and programmatic inference |
-| `bev` | `torch`, `matplotlib` | Complete BEV v19/v20 training and NPZ evaluation |
+| `bev` | `torch`, `matplotlib` | BevNet and BevNetDeep training and NPZ evaluation |
 | `bev-editor` | `pillow` | Standalone local label editor |
 | `io` | `laspy`, `lazrs` | LAS/LAZ I/O, including Jeli and LAZ dataset sources |
 

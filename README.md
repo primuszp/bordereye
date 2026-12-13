@@ -39,6 +39,10 @@ python -m pip install ".[bev-editor]"  # standalone BEV label editor
 
 ## BevNet and BevNetDeep
 
+The complete workflow covers data sources, training from scratch or from a
+checkpoint, test evaluation, and inference for both models.
+[Train and run BevNet and BevNetDeep](docs/BEV_WORKFLOW.md)
+
 For new vehicle survey work, evaluate the retained v19 and v20 models together
 with `BevEnsemblePredictor`: matching objects are strong candidates, while
 single-model objects remain weaker candidates. Apply observed-point verification
@@ -54,11 +58,7 @@ small `[bev-editor]` extra when only the label editor is needed. See
 `docs/ML_DEPENDENCIES.md` for the complete dependency map.
 
 ```powershell
-bordereye-bev-train --config recipe.json --resume v20-bootstrap
-bordereye-bev-evaluate --weights v20 --source dales
-bordereye-bev-jeli --weights v20 --ground ground.las --off-ground objects.las
-bordereye-bev-detect --weights v20 --input survey.laz --output-dir output/survey
-bordereye-bev-label-editor
+bordereye-bev-detect --weights v20 --input survey.laz --output-dir work/predictions/survey
 ```
 
 Evaluation and point-cloud prediction automatically batch sliding windows on

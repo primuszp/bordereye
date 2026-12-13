@@ -19,6 +19,7 @@ import numpy as np
 
 from bordereye.io import read_las_data
 from bordereye.ml.bev.data.paths import output_root
+from bordereye.paths import resolve_checkpoint_path
 from bordereye.terrain import csf_ground_mask, ground_mask
 
 from ..._masks import in_classes
@@ -264,7 +265,9 @@ def _write_json(value: str, payload: dict[str, Any], output_dir: Path, prefix: s
     print(f"  -> {path}")
 
 
-def _run_jeli(args, ground_path: Path, off_ground_path: Path, output_dir: Path, prefix: str):
+def _run_jeli(
+    args, weights: Path, ground_path: Path, off_ground_path: Path, output_dir: Path, prefix: str,
+):
     from bordereye.ml.bev.jeli import main as jeli_main
 
     forwarded = [
@@ -273,7 +276,7 @@ def _run_jeli(args, ground_path: Path, off_ground_path: Path, output_dir: Path, 
         "--off-ground",
         str(off_ground_path),
         "--weights",
-        str(_path(args.weights)),
+        str(weights),
         "--out",
         str(output_dir),
         "--output-prefix",
@@ -326,7 +329,7 @@ def main(argv=None) -> None:
     input_path = _path(args.input)
     if input_path.suffix.lower() not in {".las", ".laz"} or not input_path.is_file():
         raise FileNotFoundError(f"input LAS/LAZ not found: {input_path}")
-    weights = _path(args.weights)
+    weights = resolve_checkpoint_path(args.weights).resolve()
     if not weights.is_file():
         raise FileNotFoundError(f"BEV weights not found: {weights}")
     if args.chunk_size <= 0 or args.minimum_ground_points <= 0:
@@ -382,7 +385,7 @@ def main(argv=None) -> None:
             _write_classified(source, _path(args.classified_output), mask, args.overwrite)
 
         print("[3/3] running BEV inference ...")
-        _run_jeli(args, ground_path, off_ground_path, output_dir, prefix)
+        _run_jeli(args, weights, ground_path, off_ground_path, output_dir, prefix)
 
     csv_path = output_dir / f"{prefix}_boxes.csv"
     detections = _read_detections(csv_path)

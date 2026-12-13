@@ -16,6 +16,8 @@ Platform-independent Python examples are available in `examples/bev/`.
 
 ## BevNet and BevNetDeep
 
+[Data preparation, training, evaluation, and inference](../../docs/BEV_WORKFLOW.md)
+
 Both architectures are in `bordereye/ml/bev/core/nn_backbones.py`. Use the
 recipes in `bordereye/ml/bev/configs/` to train and a compatible checkpoint to
 evaluate or predict. Both architectures share the channel, training and

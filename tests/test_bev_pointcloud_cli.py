@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+import pytest
 
 from bordereye.ml.bev.pointcloud import classify_ground, main, parse_args
 
@@ -64,7 +65,8 @@ def test_csf_requires_executable():
         classify_ground(Path("cloud.las"), xyz, np.zeros(6, np.int32), _args(ground_method="csf"))
 
 
-def test_input_cannot_be_used_as_split_output(tmp_path):
+@pytest.mark.parametrize("use_alias", [False, True])
+def test_input_cannot_be_used_as_split_output(tmp_path, use_alias):
     source = tmp_path / "cloud.las"
     source.touch()
     checkpoint = tmp_path / "model.pt"
@@ -77,6 +79,7 @@ def test_input_cannot_be_used_as_split_output(tmp_path):
     )
     with (
         patch("bordereye.ml.bev.pointcloud.read_las_data", return_value=fake_las),
+        patch("bordereye.paths.retained_checkpoint_path", return_value=checkpoint),
         np.testing.assert_raises_regex(ValueError, "must not overwrite --input"),
     ):
         main(
@@ -84,7 +87,7 @@ def test_input_cannot_be_used_as_split_output(tmp_path):
                 "--input",
                 str(source),
                 "--weights",
-                str(checkpoint),
+                "v20" if use_alias else str(checkpoint),
                 "--output-dir",
                 str(tmp_path / "out"),
                 "--ground-output",
@@ -93,3 +96,17 @@ def test_input_cannot_be_used_as_split_output(tmp_path):
                 "3",
             ]
         )
+
+
+def test_jeli_resolves_retained_alias(tmp_path):
+    from bordereye.ml.bev import jeli
+
+    checkpoint = tmp_path / "model.pt"
+    checkpoint.touch()
+    with (
+        patch("bordereye.paths.retained_checkpoint_path", return_value=checkpoint),
+        patch.object(jeli.torch, "load", side_effect=RuntimeError("checkpoint reached")) as load,
+        pytest.raises(RuntimeError, match="checkpoint reached"),
+    ):
+        jeli.main(["--weights", "v20", "--out", str(tmp_path / "out"), "--device", "cpu"])
+    assert load.call_args.args[0] == checkpoint

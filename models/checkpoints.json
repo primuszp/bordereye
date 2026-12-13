@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "policy": "Curated runtime and continuation checkpoints are versioned with Git LFS.",
+  "artifacts": [
+    {
+      "id": "bev_v19_bootstrap_v18",
+      "local_path": "artifacts/checkpoints/bev_v19_bootstrap_v18.pt",
+      "sha256": "f01f83ecc42a2a6127e60dd3fe0dc420be7fbb53d692a55c44a08d82341f7acd",
+      "architecture": "BEV v18 bootstrap for v19",
+      "input_channels": 12,
+      "resume_capable": true,
+      "purpose": "Warm-start checkpoint required by the retained BEV v19 recipe"
+    },
+    {
+      "id": "bev_v19_final",
+      "local_path": "artifacts/checkpoints/bev_v19_final.pt",
+      "sha256": "45bf9b19d4b817a2489e9da0037ea5482bd0f00d887124522b6038aeb8aa2391",
+      "architecture": "BEV v19 footprint",
+      "input_channels": 12,
+      "resume_capable": true,
+      "purpose": "Retained BEV v19 inference and training baseline"
+    },
+    {
+      "id": "bev_v20_bootstrap",
+      "local_path": "artifacts/checkpoints/bev_v20_bootstrap.pt",
+      "sha256": "50b2865a43e73da720ffb91158d1643deace72caba14d0013f4bd2a092088c60",
+      "architecture": "BEV v20 slow-teacher bootstrap",
+      "input_channels": 12,
+      "resume_capable": true,
+      "purpose": "Warm-start checkpoint required by the retained BEV v20 recipe"
+    },
+    {
+      "id": "bev_vehicle_12ch_v20_best",
+      "local_path": "artifacts/checkpoints/bev_vehicle_12ch_v20_best.pt",
+      "sha256": "980e630c730dca8f05e392d885dbebc542526654f68f8580f92a836f1b00e4b5",
+      "architecture": "BEV v20 slow-teacher",
+      "epoch": 78,
+      "input_channels": 12,
+      "resume_capable": true,
+      "purpose": "Vehicle-specific 12-channel BEV training and inference baseline"
+    }
+  ]
+}

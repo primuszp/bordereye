@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+.venv/
+venv/
+
+# Bulk material lives in the workspace work/ tree, outside this checkout.
+# These entries only catch stragglers written back into the repository.
+/data/
+/output/
+/work/
+*.las
+*.laz
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.tar
+
+# Curated model checkpoints are versioned through Git LFS.
+!/artifacts/checkpoints/
+!/artifacts/checkpoints/*.pt
+
+# Generated example artefacts (rendered channels), not source.
+examples/**/output/
+
+# Local developer configuration and secrets.
+.env
+.env.*
+!.env.example
+/tmp
